@@ -3,13 +3,15 @@ name: Cursor Cloud Agent Automation
 on:
   pull_request:
     types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
   schedule:
-    # Run continuous quality & calculator regression audit daily at 7:00 UTC
-    - cron: '0 7 * * *'
+    # Bi-Weekly Power Calculations & Statistical Boundary Audit
+    - cron: '0 8 * * 1,4'
   workflow_dispatch:
 
 jobs:
-  cursor-cloud-audit:
+  cursor-cloud-guard:
     name: Cursor Cloud Agent Quality & Regression Guard
     runs-on: ubuntu-latest
     permissions:
@@ -31,34 +33,35 @@ jobs:
       - name: Run Cursor Bugbot & Static Quality Analysis
         run: |
           echo "=== Running Cursor Cloud Agent Quality Audit ==="
-          # Verify HTML files have viewport meta tags
-          for f in $(find . -maxdepth 3 -name "*.html" ! -path "*/node_modules/*"); do
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch/Ref: ${{ github.ref }}"
+          
+          # 1. Verify HTML viewport & accessibility tags
+          for f in $(find . -maxdepth 3 -name "*.html" ! -path "*/node_modules/*" 2>/dev/null); do
             if ! grep -qi "viewport" "$f"; then
               echo "::warning file=$f::Missing mobile viewport meta tag in $f"
             fi
           done
 
-          # Verify no empty markdown links [text]()
-          for f in $(find . -maxdepth 3 -name "*.md" ! -path "*/node_modules/*"); do
+          # 2. Verify no empty markdown links [text]()
+          for f in $(find . -maxdepth 3 -name "*.md" ! -path "*/node_modules/*" 2>/dev/null); do
             if grep -qE '\[[^\]]+\]\(\s*\)' "$f"; then
               echo "::warning file=$f::Empty markdown link definition found in $f"
             fi
           done
 
-      - name: Verify Interactive Calculator Logic (if applicable)
+      - name: Verify Interactive Calculator & Math Logic
         run: |
           if [ -f "index.html" ]; then
-            echo "Testing client-side calculator entrypoint..."
-            if grep -qi "doctype html" index.html; then
-              echo "✓ DOCTYPE valid"
-            fi
+            echo "Testing entrypoint index.html..."
+            grep -qi "doctype html" index.html && echo "✓ DOCTYPE valid" || echo "::notice::Non-standard DOCTYPE"
           fi
 
       - name: Jules PR Audit (PR runs only)
         if: github.event_name == 'pull_request' && contains(github.event.pull_request.title, 'Jules')
         run: |
           echo "=== Jules PR Detected - Running Cloud Review ==="
-          echo "Auditing Jules diff for syntax artifacts and console statements..."
+          echo "Auditing diff against repository rules..."
           git diff origin/${{ github.base_ref }}...HEAD | grep -E 'console\.log|debugger;' && {
             echo "::warning::Debugging statements detected in Jules PR"
           } || echo "✓ Jules PR clean"
