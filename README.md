@@ -1,4 +1,4 @@
-# Faculty FTE Calculator
+# FTE Calculator
 
 A single-page tool for estimating and allocating academic faculty full-time-equivalent (FTE) effort across clinical, research, teaching, and administrative activities.
 

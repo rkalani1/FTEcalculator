@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#102f42">
-    <title>Faculty FTE Calculator</title>
+    <title>FTE Calculator</title>
     <script>
         function calculateFTE() {
             const strokeShifts = parseFloat(document.getElementById('strokeShifts').value) || 0;
@@ -209,7 +209,6 @@
 
         #result:empty { display: none; }
 
-
         @media (max-width: 680px) {
             body { padding: .75rem; }
             .app-shell { border-radius: 20px; }
@@ -228,7 +227,7 @@
 <body>
     <main class="app-shell">
         <header class="app-header">
-            <h1>Faculty FTE Calculator</h1>
+            <h1>FTE Calculator</h1>
         </header>
         <form onsubmit="event.preventDefault(); calculateFTE()">
             <div class="fields-grid">
