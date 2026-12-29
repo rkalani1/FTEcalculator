@@ -8,7 +8,7 @@
     <script>
         function calculateFTE() {
             const strokeShifts = parseFloat(document.getElementById('strokeShifts').value) || 0;
-            const clinicHalfDays = parseFloat(document.getElementById('clinicHalfDays').value) || 0;
+            const clinicSessions = parseFloat(document.getElementById('clinicSessions').value) || 0;
             const hmcWeeks = parseFloat(document.getElementById('hmcWeeks').value) || 0;
             const uwmcMLWeeks = parseFloat(document.getElementById('uwmcMLWeeks').value) || 0;
             const uwmcNWWeeks = parseFloat(document.getElementById('uwmcNWWeeks').value) || 0;
@@ -17,7 +17,7 @@
             const researchTime = parseFloat(document.getElementById('researchTime').value) || 0;
 
             const strokeFTE = (strokeShifts / 14) * 7;
-            const clinicFTE = clinicHalfDays * 10;
+            const clinicFTE = (clinicSessions / 44) * 10;
             const hmcFTE = hmcWeeks * 3;
             const uwmcMLFTE = uwmcMLWeeks * 2.5;
             const uwmcNWFTE = uwmcNWWeeks * 4;
@@ -236,8 +236,8 @@
                     <input type="number" id="strokeShifts" placeholder="# shifts">
                 </div>
                 <div class="field">
-                    <label for="clinicHalfDays">Clinic (½-days per week): </label>
-                    <input type="number" id="clinicHalfDays" placeholder="# half-days">
+                    <label for="clinicSessions">Clinic (½-day sessions per year; 44 = 10%): </label>
+                    <input type="number" id="clinicSessions" placeholder="# sessions">
                 </div>
                 <div class="field">
                     <label for="hmcWeeks">HMC Inpatient Weeks: </label>
@@ -260,7 +260,7 @@
                     <input type="number" id="protectedTime" placeholder="e.g., 20">
                 </div>
                 <div class="field">
-                    <label for="researchTime">Research Time (%): </label>
+                    <label for="researchTime">Research (%): </label>
                     <input type="number" id="researchTime" placeholder="e.g., 30">
                 </div>
             </div>
