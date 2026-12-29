@@ -12,6 +12,7 @@
             const hmcWeeks = parseFloat(document.getElementById('hmcWeeks').value) || 0;
             const uwmcMLWeeks = parseFloat(document.getElementById('uwmcMLWeeks').value) || 0;
             const uwmcNWWeeks = parseFloat(document.getElementById('uwmcNWWeeks').value) || 0;
+            const hmcConsultWeeks = parseFloat(document.getElementById('hmcConsultWeeks').value) || 0;
             const protectedTime = parseFloat(document.getElementById('protectedTime').value) || 0;
             const researchTime = parseFloat(document.getElementById('researchTime').value) || 0;
 
@@ -20,8 +21,9 @@
             const hmcFTE = hmcWeeks * 3;
             const uwmcMLFTE = uwmcMLWeeks * 2.5;
             const uwmcNWFTE = uwmcNWWeeks * 4;
+            const hmcConsultFTE = hmcConsultWeeks * 1.5;
 
-            const totalFTE = strokeFTE + clinicFTE + hmcFTE + uwmcMLFTE + uwmcNWFTE + protectedTime + researchTime;
+            const totalFTE = strokeFTE + clinicFTE + hmcFTE + uwmcMLFTE + uwmcNWFTE + hmcConsultFTE + protectedTime + researchTime;
 
             document.getElementById('result').innerText = "Total FTE: " + totalFTE.toFixed(2) + "%";
         }
@@ -207,6 +209,13 @@
 
         #result:empty { display: none; }
 
+        .disclaimer {
+            margin: 1.25rem 0 0;
+            color: var(--ink-soft);
+            font-size: .85rem;
+            line-height: 1.5;
+        }
+
         @media (max-width: 680px) {
             body { padding: .75rem; }
             .app-shell { border-radius: 20px; }
@@ -250,6 +259,10 @@
                     <input type="number" id="uwmcNWWeeks" placeholder="# weeks">
                 </div>
                 <div class="field">
+                    <label for="hmcConsultWeeks">HMC Consult Weeks (5-day weeks): </label>
+                    <input type="number" id="hmcConsultWeeks" placeholder="# weeks">
+                </div>
+                <div class="field">
                     <label for="protectedTime">Protected Time (%): </label>
                     <input type="number" id="protectedTime" placeholder="e.g., 20">
                 </div>
@@ -260,6 +273,7 @@
             </div>
             <button class="calculate-button" type="submit">Calculate FTE</button>
             <h3 id="result" aria-live="polite" aria-atomic="true"></h3>
+            <p class="disclaimer">Illustrative planning calculator. Not official UW Medicine staffing or finance guidance. Entries stay in your browser.</p>
         </form>
     </main>
 </body>
