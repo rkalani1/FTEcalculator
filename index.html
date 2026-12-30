@@ -165,36 +165,6 @@
 
         input:focus { outline: none; }
 
-        .calculate-button {
-            width: 100%;
-            min-height: 54px;
-            margin-top: 1.25rem;
-            padding: .85rem 1.25rem;
-            color: white;
-            background: linear-gradient(135deg, var(--teal), var(--teal-dark));
-            border: 0;
-            border-radius: 13px;
-            box-shadow: 0 10px 24px rgba(8, 127, 121, .23);
-            font: inherit;
-            font-weight: 800;
-            letter-spacing: .01em;
-            cursor: pointer;
-            transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
-        }
-
-        .calculate-button:hover {
-            box-shadow: 0 14px 28px rgba(8, 127, 121, .3);
-            filter: saturate(1.08);
-            transform: translateY(-2px);
-        }
-
-        .calculate-button:active { transform: translateY(0); }
-
-        .calculate-button:focus-visible {
-            outline: 3px solid var(--gold);
-            outline-offset: 3px;
-        }
-
         #result {
             margin: 1.25rem 0 0;
             padding: 1.15rem 1.25rem;
@@ -224,12 +194,12 @@
         }
     </style>
 </head>
-<body>
+<body onpageshow="calculateFTE()">
     <main class="app-shell">
         <header class="app-header">
             <h1>FTE Calculator</h1>
         </header>
-        <form onsubmit="event.preventDefault(); calculateFTE()">
+        <form oninput="calculateFTE()" onsubmit="event.preventDefault()">
             <div class="fields-grid">
                 <div class="field">
                     <label for="strokeShifts">Stroke/Telestroke Shifts (12-hour each): </label>
@@ -264,7 +234,6 @@
                     <input type="number" id="researchTime" placeholder="e.g., 30">
                 </div>
             </div>
-            <button class="calculate-button" type="submit">Calculate FTE</button>
             <h3 id="result" aria-live="polite" aria-atomic="true"></h3>
         </form>
     </main>
